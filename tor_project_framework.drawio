@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="tor-framework" name="Page-1">
+    <mxGraphModel dx="1373" dy="811" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;" value="TOR Traffic Classification Framework" vertex="1">
+          <mxGeometry height="40" width="420" x="520" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="Scenario-A&#xa;TOR / nonTOR Data" vertex="1">
+          <mxGeometry height="70" width="180" x="50" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="Scenario-B&#xa;Application Class Data" vertex="1">
+          <mxGeometry height="70" width="180" x="40" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="prep" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="Data Loading and Preprocessing&#xa;- Read CSV files&#xa;- Clean labels&#xa;- Select 26 network features&#xa;- Handle missing / invalid values" vertex="1">
+          <mxGeometry height="120" width="260" x="290" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="fs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" value="Feature Selection / Scoring&#xa;ANOVA F-Test (SelectKBest)&#xa;- Compute F-score for each feature&#xa;- Rank feature importance" vertex="1">
+          <mxGeometry height="110" width="260" x="670" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="split" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" value="Train-Test Split and Scaling&#xa;- Stratified split&#xa;- StandardScaler normalization&#xa;- Binary and app-level subsets" vertex="1">
+          <mxGeometry height="110" width="250" x="1045" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="binary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="Stage 1: Binary Model&#xa;MLP / Random Forest&#xa;Predict: TOR vs nonTOR" vertex="1">
+          <mxGeometry height="100" width="240" x="320" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="Stage 2: Application Model&#xa;MLP / Random Forest&#xa;Classify nonTOR traffic into app classes" vertex="1">
+          <mxGeometry height="100" width="260" x="600" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="predict" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="Unified Prediction Logic&#xa;- If binary output = TOR, final label = TOR&#xa;- Else pass to app model&#xa;- Final combined prediction" vertex="1">
+          <mxGeometry height="110" width="280" x="1030" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="eval" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" value="Performance Evaluation&#xa;- Accuracy&#xa;- Precision&#xa;- Recall&#xa;- F1-score&#xa;- Confusion Matrix&#xa;- Classification Report" vertex="1">
+          <mxGeometry height="140" width="260" x="500" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="viz" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" value="Report Visualizations&#xa;- Feature Importance Graph&#xa;- TOR vs nonTOR Heatmap&#xa;- Scenario-B Class Distribution&#xa;- Top 10 Combined Classes" vertex="1">
+          <mxGeometry height="140" width="280" x="860" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="prep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="prep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="prep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="fs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="fs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;curved=0;" target="split">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="split" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;curved=0;" target="binary" value="Binary training data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="split" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="app" value="nonTOR app training data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="binary" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;curved=0;" target="predict">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;curved=0;" target="predict">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="340" />
+              <mxPoint x="960" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="predict" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;curved=0;" target="eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="eval" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="viz">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
